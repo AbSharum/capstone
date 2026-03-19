@@ -1,0 +1,489 @@
+\documentclass[10pt]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage{color}
+\usepackage{listings}
+\usepackage{verbatim}
+\usepackage{cite}
+
+\definecolor{myblue}{rgb}{0,0.1,0.7}
+\definecolor{mypurple}{rgb}{0.5,0.1,0.5}
+\definecolor{mygreen}{rgb}{0.1, 0.5, 0.2}
+
+\lstset{
+	breaklines=true,
+	columns=fullflexible,
+	tabsize=2,
+	keywordstyle=\bf\color{myblue},
+	stringstyle=\color{mypurple},
+	commentstyle=\color{mygreen},
+	basicstyle=\normalfont\ttfamily,
+	frame=single,
+}
+\makeatletter
+\def\verbatim@font{\normalfont\ttfamily
+	\let\do\do@noligs
+	\verbatim@nolig@list}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[LE,LO]{CSCE 40203 - Senior Capstone}
+\fancyhead[RO,RE]{Capstone Proposal}
+\fancyfoot{}
+\fancyfoot[CE,CO]{\thepage}
+
+\begin{document}
+	
+\begin{center}
+	\begin{Huge}
+	Private Eye: Offline AI-Powered Security Surveillance System
+	\end{Huge}
+	\vspace{6px}
+	
+	\begin{Large}
+	Vincent Glendenning
+	
+	Abraham Sharum
+	
+	Gustavo Fernandez
+	
+	\vspace{12px}
+	
+	\today
+	\end{Large}
+\end{center}
+
+\vspace{12px}
+
+\begin{center}
+	\textbf{Abstract}
+	\vspace{12px}
+	
+	\begin{minipage}{0.8\textwidth}
+		\setlength{\parindent}{1.5em}
+		
+		Private Eye addresses the privacy and financial concerns of smart home surveillance systems, which rely on cloud-based storage and monthly subscription fees. These systems often raise security risks, such as unauthorized access to private recordings and the potential for intrusive, automatic opt-in features. This project proposes an offline, AI-powered security system that functions without the internet. By shifting all computation and storage to on-site hardware, the system ensures data remains private and secure from external cloud-based compromises. Automatic review of footage is provided by AI algorithms, eliminating the need for manual scrubbing.
+		
+		This document will cover an in-depth explanation fo the problem, our objective, and the benefits of Private Eye. Additionally, it details related work, our requirements, the scope of our work, and our final deliverables. Lastly, it explains our development process, timeline, schedule, visibility, any possible risks, and the project members themselves.
+	\end{minipage}
+\end{center}
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\section{Introduction}
+
+The following sections will provide more information regarding the problem and proposed solutions.
+
+\subsection{Problem Statement}
+
+Current smart home surveillance systems have several issues---they rely on cloud-computing and/or have subscription payments attached. For example, Ring charges \$19.99/month for AI powered services \cite{ring_plans}, and stores all video files on the cloud \cite{ring_cloud}. This raises several privacy concerns---like who can access a user's recordings? Ring recently faced backlash because of their Search Party feature, which is an automatically opt-in feature that allows Ring to search any camera for lost pets \cite{ring_search_party}.
+
+Privacy concerns are currently one of the greatest problems with artificial intelligence and cloud computing/storage in general. IBM provides a great article \cite{ibm} that raises some concerns and offers ways to deal with them, including managing data access, providing transparency, and generally being secure about data.
+
+\subsection{Objective}
+
+One of the system's main goals is to provide data security and privacy with zero risk of compromise. Our system is offline, with zero access to the internet. It performs all computations on-site, by using the devices themselves. All storage is local. Information cannot be leaked over the cloud if isn't externally accessible from the cloud, after all.
+
+The other main goal of the system is cost-effectiveness. As noted above, Ring (and other systems) charge monthly subscription fees to use the AI power of their devices. The system will only ever cost as much as the purchase, or any later hardware upgrades.
+
+\subsection{Benefits}
+
+\begin{itemize}
+	\item No subscription cost
+	\item No internet connection required
+	\item No automatic opt-in features that violate privacy
+	\item No risk of information being leaked over the cloud
+	\item AI-powered summaries of events
+	\item Live view of footage within the network
+	\item Stored recordings of selected objects/events
+	\item Backlog of last several days (or more) of recorded footage
+	\item Optional on-site training to recognize specific objects/people
+\end{itemize}
+
+\section{Background}
+
+\subsection{Overview}
+
+Historically, home security systems relied heavily on hardware, such as CCTV cameras. These systems had limited utility due to storage restraints and the requirement of human review. In the modern age, home security systems are smaller and less expensive. They offset their physical space and computational requirements by leveraging cloud computing and storage, and remove the need for manual review by utilizing AI tools.
+
+Cloud computing and storage are a shift from on-site processing to a distributed system of remote servers that are hosted on the internet. Instead of relying on local hardware, computing power and storage are remotely accessible at will over the cloud.
+
+AI tools are wide and varied. They use a probably distribution to determine the most likely answer given some input. There are several types, such as large language models or computer vision models. These models are heavy and generally require expensive hardware to train and operate. However, some models are also trained to be small and able to be ran on inexpensive hardware \cite{micro_ai}. Image recognition, in specific, makes use of techniques such as convolutional neural networks, which analyze an image to recognize basic shapes and then combines those shapes to recognize objects.
+
+\subsection{Technical Requirements}
+
+\begin{itemize}
+	\item Server---the main unit will run on a Raspberry Pi 5 and utilize OpenSuSE as the base distribution to match the lab requirements.
+	\item Workers---the worker units will run on Raspberry Pi 4's and utilize the same distribution as the main unit.
+	\item File Manager---the main unit will utilize the open-source tool Spacedrive for navigating stored files by time and hash.
+	\item Web System---the main unit will utilize Apache2 for the web system implementation. Worker units will not be running servers and will connect to the main unit.
+	\item Machine Learning---The worker units will utilize YOLOv8 for object detection and Vosk for audio transcription.
+\end{itemize}
+
+\subsection{Related Work}
+
+Google offers an ecosystem of home surveillance cameras called the Nest Cam line. These cameras include features such as distinguishing people from general motion, sending alerts when activity is detected, face recognition, and optional cloud-based recording history (for example, up to 30 days of clip history with a subscription).
+
+While Nest Cams are a strong commercial option, there are a few drawbacks that are important for our project. First is cost: the cameras themselves are relatively expensive, and the recurring subscription fee can add up over time. Second is the limited support for local storage. Because recordings are primarily stored in the cloud, an internet outage can reduce access to footage and features, and subscription changes can affect what historical footage remains available \cite{google_nest} \cite{google_smart_home}.
+
+Our proposed solution addresses these issues by designing the system to be fully self-hosted. The system does not require a subscription to access core functionality or AI features, and recordings are stored locally rather than being uploaded to an external service. In addition, our system is differentiated by its AI-driven, time-based querying: a user can ask what happened during a period and receive a searchable, timestamped text log of events, reducing the need to manually scrub through hours of video.
+
+\section{Design}
+
+\subsection{Requirements Analysis}
+
+\subsubsection{Functional Requirements --- Required}
+
+\begin{enumerate}
+	\item Main Unit
+	\begin{enumerate}[(a)]
+		\item Wireless Connection and Storage Management
+		\begin{enumerate}[(i)]
+			\item The main unit shall maintain a wireless connection to all worker units on the local network
+			\item The main unit shall provide a file storage manager for organizing recordings and metadata by time
+		\end{enumerate}
+		
+		\item Network Setup
+		\begin{enumerate}[(i)]
+			\item The main unit shall be configurable to host its own wireless network (hotspot mode)
+			\item The main unit shall alternatively be configurable to join an existing user network
+			\item All worker units shall be discoverable and connectable once on the same network as the main unit
+		\end{enumerate}
+		
+		\item Worker Synchronization
+		\begin{enumerate}[(i)]
+			\item The main unit shall receive and combine video and audio feeds from all connected worker units
+			\item The main unit shall chronologically sort and unify events reported by each worker unit into a single cohesive event log
+		\end{enumerate}
+		
+		\item Web Server
+		\begin{enumerate}[(i)]
+			\item The main unit shall host a locally accessible web server that serves the user-facing web interface
+			\item The web server shall not require an external internet connection to operate
+		\end{enumerate}
+	\end{enumerate}
+	
+	\item Worker Units
+	\begin{enumerate}[(a)]
+		\item Audio and Video Capture
+		\begin{enumerate}[(i)]
+			\item Each worker unit shall capture a continuous video feed via an attached camera module
+			\item Each worker unit shall capture a continuous audio feed via an attached microphone
+			\item Worker units shall transfer recorded clips to the main unit for storage
+		\end{enumerate}
+		
+		\item AI-Powered Event Description
+		\begin{enumerate}[(i)]
+			\item Each worker unit shall run an on-device object detection model (YOLOv8) to identify objects and actions in the camera feed
+			\item Each worker unit shall run an on-device audio transcription model (Vosk) to transcribe spoken audio
+			\item Worker units shall generate timestamped textual descriptions of detected events and send them to the main unit
+		\end{enumerate}
+		
+		\item Preprogrammed Actions
+		\begin{enumerate}[(i)]
+			\item Worker units shall support configurable, preprogrammed responses triggered by specific detected events (e.g., begin recording when a person is detected)
+			\item Worker units shall execute the correct action reliably given a recognized triggering event
+		\end{enumerate}
+	\end{enumerate}
+	
+	\item Web System
+	\begin{enumerate}[(a)]
+		\item User Interface
+		\begin{enumerate}[(i)]
+			\item Allows users to view live camera feeds from all connected worker units
+			\item Allows users to view the textual log of detected events
+			\item Allows users to view and play stored video and audio recordings
+			\item Allows users to search and query the event log by time or keyword
+			\item Allows users to download recordings
+		\end{enumerate}
+		
+		\item System Administration
+		\begin{enumerate}[(i)]
+			\item Admin user can perform CRUD operations on stored clips and text logs
+			\item Admin user can manage user accounts and configure access permissions
+			\item Admin user can configure worker recording behavior, including video/audio capture settings and file transfer preferences
+			\item Admin user can manage storage retention policies, including automatic deletion of oldest footage when storage is full and designation of protected recordings that are exempt from auto-deletion
+		\end{enumerate}
+	\end{enumerate}
+\end{enumerate}
+
+\subsubsection{Functional Requirements --- Undecided}
+
+\begin{enumerate}
+	\item User Identification
+	\begin{enumerate}[(a)]
+		\item The system shall provide the ability to identify known users captured in the camera feed in order to produce more accurate and personalized event descriptions
+		\item Training shall be performed on-site using uploaded video and shall require explicit confirmation of identity labels from an administrator
+		\item When the system cannot confidently identify an individual, it shall label the individual as "unknown" rather than guessing
+	\end{enumerate}
+\end{enumerate}
+
+\subsubsection{Functional Requirements --- Optional}
+
+\begin{enumerate}
+	\item Hazard Detection and Alerting
+	\begin{enumerate}[(a)]
+		\item The system shall be capable of recognizing hazardous events (e.g., fire, smoke) captured in the camera feed and alerting the user
+		\item Alerts shall be delivered through the web interface and, optionally, through configurable external notification methods
+	\end{enumerate}
+	
+	\item Expandable Sensor Integration
+	\begin{enumerate}[(a)]
+		\item The system shall support the addition of optional external sensors (e.g., smoke detectors, temperature monitors) to augment surveillance capabilities
+		\item Sensor data shall be integrated into the main unit's event log and made accessible through the web interface
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{Technical Requirements}
+
+\begin{itemize}
+	\item A file system manager that allows for text, video, and audio storage based on time.
+	\item A locally-hosted web page that allows for access to and configuration of all devices in the system, based on user permissions.
+	\item A trainable and lightweight AI model for audio transcription and image recognition.
+\end{itemize}
+
+\subsection{Architecture}
+
+Private Eye is designed as a fully self-hosted, offline surveillance system. The architecture follows a decentralized main-worker model where all computational tasks and data storage occur on-site without any external internet access. The main unit manages the network and storage, coordinates with distributed worker units, and hosts a web-based interface for user interaction. The worker units record audio and video, process data, and send information to the main unit. This structure ensures that video and audio data remain within the local network, providing a secure environment where information cannot be leaked via the cloud.
+
+The system's main unit utilizes a Raspberry Pi 5 running OpenSuSE, which serves as the primary hub for an Apache2 web server and a Spacedrive file manager for storing recordings and metadata. Distributed worker units, utilizing Raspberry Pi 4's, are responsible for video and audio capture, image recognition, and audio transcribing. The workers utilize YOLOv8 for object detection and Vosk for audio transcription, allowing the system to generate searchable, timestamped text logs. The entire development lifecycle follows an Agile methodology to ensure incremental integration of features.
+
+\section{Scope}
+
+The scope of the project includes the development of a local network consisting of a main server unit and multiple worker units equipped with cameras and microphones. Technical deliverables that will be completed include a locally-hosted web portal for live footage viewing, a file management system for storing recordings based on time and hash, and the integration of lightweight AI models for object detection and audio transcription. AI-generated summaries are probabilistic; therefore, perfect recognition is not guaranteed, and the evaluation will focus on "good enough" performance rather than absolute accuracy.
+
+Several features are explicitly categorized as future or optional and may not be included in the final delivery depending on sprint progress. For example, the system could be designed for hazard detection and the integration of external home sensors for fire or emergency alerts; however, these features seem to be outside the possibility of both effort and budget.
+
+\section{Deliverables}
+
+\subsection{Managerial Deliverables}
+
+\begin{itemize}
+	\item Project Proposal---this document.
+	\item Final Project Report---a document and presentation that details the formal functional and non-functional requirements of the project.
+	\item Design Documentation---a document and presentation that details the design of the system.
+	\item Source Code---the source code of the project on Gitea, along with a document and presentation that details the source code layout of the project and covers all unit tests and a final acceptance test.
+\end{itemize}
+
+\subsection{Technical Deliverables}
+
+\begin{itemize}
+	\item Server---a main unit that will control worker units and have an accessible web server.
+	\item Workers---worker units with AI powered cameras and microphones that can connect to the main unit.
+	\item File Manager---the main unit will store audio and video recordings for user access.
+	\item Web System---users will be able to search and access recordings and text logs and be able to flag objects and events to be recorded, and administrators will be able to configure user access and permissions.
+	\item Machine Learning---The worker units will have image recognition and audio transcription models.
+\end{itemize}
+
+\section{Use Case Analysis}
+
+\subsection{User 1 Analysis}
+
+User 1 will be presented with a web portal that allows the individual to view live camera feeds, access stored recordings, and search a historical text backlog of events. When the user selects a time period or submits a time-based question (e.g., “What happened this morning?”), the system will review the associated footage and generate a clear, timestamped textual log describing detected objects and actions. The user can then use the event timeline and text search to quickly locate relevant moments without manually watching the full recording. If enabled, the user may also upload video to train the system to recognize specific people or objects and configure preferences for hazard-related alerts.
+
+\subsection{User 2 Analysis}
+
+User 2 will be presented with a web portal that allows the individual to view only the live feeds, recordings, and event logs they are permitted to access. When the user selects a time period or searches the event log, relevant summaries and timestamps will be provided so the individual can review what occurred within their access boundaries. The user may optionally receive hazard alerts if that capability is enabled. The user will not be able to modify network configuration, storage/retention policies, or advanced AI training and administrative settings.
+
+\subsection{System Administrator Analysis}
+
+The System Administrator will be presented with an administrative web portal that allows the individual to install, configure, and maintain the self-hosted system. During setup, the administrator can configure the main unit to host a wireless network or join an existing network, and then pair and synchronize worker camera units by managing worker discovery and connection. The administrator can configure worker recording behavior (video/audio capture, buffering, and file transfer) and manage user accounts and permissions. The administrator can also manage storage behavior, including continuous recording with automatic deletion of oldest footage when storage is full and a protected location for recordings that should not be auto-deleted, while maintaining the historical textual backlog. If AI features are enabled, the administrator can control visual descriptions and audio transcription and manage training through uploaded video. If expansion features are implemented, the administrator can configure hazard detection and alerting methods and manage optional sensor modules such as smoke detection and temperature monitoring.
+
+\section{Software Development Process}
+
+The project will utilize the agile software development methodology. We chose to use Agile as it allows for incremental development with the ability to receive feedback during the process rather than only after presenting the finished product. The following benefits we gain from using the agile methodology are:
+
+\begin{enumerate}
+	\item{Allows each member to focus on a smaller set of tasks to not be overwhelmed}
+	\item{Agile is geared towards incremental development emphasizing working pieces are added to a functioning system}
+	\item{At the end of each sprint we can address the progress of current tasks and re-prioritize}
+	\item{Agile development works extremely well with stakeholder/customer feedback as it is extremely adaptable}
+\end{enumerate}
+
+\section{Timeline and Schedule}
+
+\subsection{Timeline}
+
+\begin{enumerate}
+	\item \textbf{Initial Proposal} \hfill Thursday, March 5th, 2026 \\
+	{The initial draft of the project proposal will be submitted.}
+	
+	\item \textbf{Milestone 1 -- [Project Scoped Out]} \hfill Friday, March 13th, 2026 \\
+	{Git repository is setup, coding standards are agreed upon. Development environment is ready dependencies installed and team members are aware of responsibilities and tasks.}
+	
+	\item \textbf{Milestone 2 -- [Bare-bones System is Setup]} \hfill Monday, March 24th, 2026 \\
+	{We have a system that consists of main unit and a worker or two. Main unit should be able to ping workers and receive simple payloads. We have a database and simple web front end to interact.}
+	
+	\item \textbf{Milestone 3 -- [Worker Functionality]} \hfill Friday, April 3rd, 2026 \\
+	{Model deployed on worker units should be able to recognize objects. Pre-programmed actions should be executable based on certain objects being recognized. Workers can record clips and send to main unit.}
+	
+	\item \textbf{Milestone 4 -- [Initial System Deployment]} \hfill Friday, April 17th, 2026 \\
+	{Main unit should be able to receive a coherent feed from the workers. Textual description of clips from workers should exist in the database. Website should be clean, user friendly and secure.}
+	
+	\item \textbf{Milestone 5 -- [Model Fine Tuning and Sensors]} \hfill Friday, April 24th, 2026 \\
+	{Tuning of pre-trained model to identify users for more accurate textual descriptions. Also train model to recognize hazards. Integrate sensors in the home to allow the model to alert users of fires and other emergencies detected by standard home sensors.}
+	
+	
+	\item \textbf{Testing and Integration} \hfill Monday-Friday, April 27-May 5th, 2026 \\
+	{The system will undergo extensive testing and debugging for this milestone.}
+	
+	\item \textbf{Final Deliverable} \hfill Tuesday, May 8th, 2026 \\
+	{The final source code and documentation will be submitted and a presentation will be conducted.}
+\end{enumerate}
+
+\clearpage
+\subsection{Schedule}
+
+\begin{center}
+	\begin{tabular}{|c|p{10cm}|c|}
+		\hline
+		\textbf{Sprint} & \textbf{Task} & \textbf{Assignee} \\
+		\hline
+		1 & {Establish and document group code standards} & Everyone \\
+		\hline
+		1 & {Setup Git repository and branching strategy} & Ab \\
+		\hline
+		1 & {Configure development environments and install dependencies} & Everyone \\
+		\hline
+		2 & { Setup MariaDB database schema for clips and events} & Vincent \\
+		\hline
+		2 & {Setup and configure web server} & Vincent \\
+		\hline
+		2 & {Setup unit OS and network hotspot} & Gustavo \\
+		\hline
+		3 & {Setup Pi worker OS and camera modules} & Ab \\
+		\hline
+		3 & {Establish worker and main unit communication (ping/payload)} & Gustavo \\
+		\hline
+		3 & {Implement basic API endpoints for receiving data} & Vincent \\
+		\hline
+		4 & {Basic web frontend layout} & Vincent \\
+		\hline
+		4 & {Verify camera feeds at 1080p on both workers} & Ab \\
+		\hline
+		4 & {Main unit network routing and device discovery} & Gustavo \\
+		\hline
+		5 & {Collect and label initial training dataset} & Ab \\
+		\hline
+		5 & {Train baseline YOLO model on custom dataset} & Ab \\
+		\hline
+		5 & {Database API endpoints for clip storage and retrieval} & Vincent \\
+		\hline
+		6 & {Deploy model to Pi workers and verify inference runs} & Ab \\
+		\hline
+		6 & {Implement object detection with pre-programmed actions} & Ab \\
+		\hline
+		6 & {Main unit receives and processes payloads from workers} & Gustavo \\
+		\hline
+		7 & {Implement clip recording and transfer to main unit} & Ab \\
+		\hline
+		7 & {Store received clips and metadata in database} & Vincent \\
+		\hline
+		7 & {Generate textual descriptions of clips and store in DB} & Gustavo \\
+		\hline
+		8 & {Web frontend displays live feed and clip history} & Vincent \\
+		\hline
+		8 & {Main unit receives coherent feed from both workers} & Gustavo \\
+		\hline
+		8 & {Worker stream stability testing} & Ab \\
+		\hline
+		9 & {Fine-tune model to identify specific users} & Ab \\
+		\hline
+		9 & {Train model to recognize hazards and fire} & Ab \\
+		\hline
+		9 & {AI agent integration for event based alerts} & Gustavo \\
+		\hline
+		10 & {Integrate home sensor alerts into main unit} & Gustavo \\
+		\hline
+		10 & {Implement user alert notifications on frontend} & Vincent \\
+		\hline
+		10 & {Deploy fine tuned model to workers and verify} & Ab \\
+		\hline
+		11 & {Secure web frontend with authentication} & Vincent \\
+		\hline
+		11 & {Test detection to alert to frontend} & Everyone \\
+		\hline
+		11 & {Bug fixes from pipeline testing} & Everyone \\
+		\hline
+		12 & {Full system testing} & Everyone \\
+		\hline
+		12 & {Performance optimization on workers} & Ab \\
+		\hline
+		12 & {Backend and database optimization} & Vincent \\
+		\hline
+		13 & {Edge case handling} & Everyone \\
+		\hline
+		13 & {Final model validation and accuracy testing} & Ab \\
+		\hline
+		13 & {Final frontend polish} & Vincent \\
+		\hline
+		14 & {Final documentation} & Everyone \\
+		\hline
+		14 & {Code cleanup and final source submission} & Everyone \\
+		\hline
+		14 & {Prepare presentation} & Everyone \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\section{Visibility}
+
+\subsection{External}
+
+Our team will have weekly meetings with the project client. The client will have access to see progress throughout each sprint and what was accomplished at the end of each one. There will be open communication through Discord and email with the client if any questions or concerns are to arise. Our goal is to provide clarity to users on where their data resides and how it is used.
+
+
+\subsection{Internal}
+
+Our team will extensively use Discord to communicate throughout each sprint and for the duration of the projects development. We will two in person meetings per week to discuss any updates throughout the current sprint. We will document all source code and any methodologies we adopt to get the system functional. Our version control system will be a Git server hosted by the UAFS Computer Science department. We will use Taiga to track each person's current tasks and layout future sprint tasks.
+
+\section{Organizational Considerations}
+
+Scope alignment: Clearly define what is included for delivery(recording, web interface, searchable text log) versus future/optional items (hazard detection, sensor modules, SMS/push alerts).
+
+Expectation for AI output: State early that AI-generated summaries/transcriptions are probabilistic and may include inaccuracies. Agree on how "good enough" will be evaluated rather than promising perfect recognition.
+
+Hardware/network constraints and responsibilities: Confirm who supplies hardware (main unit, worker unit, storage), network access (Wi-Fi vs existing network), and physical placement. Establish who is reponsible for installation, power, connectivity, and any site constraints that affect performance.
+
+\section{Risk Analysis}
+
+Risk: AI summaries/transcriptions are inaccurate (false positives/negatives, missed events).
+Solution: Set explicit accuracy expectations; show confidence/timestamps; allow user to jump from log entries to the underlying recording; evaluate with agreed test scenarios.
+
+Risk: Storage fills up and important footage is overwritten.
+Solution: Enforce retention polices (auto delete oldest); provide "protected/saved" storage that never auto deletes; expose storage usage warnings and configurable limits.
+
+Risk: Network instability causes dropped streams/uploads from worker units.
+Solution: Use buffering on workers; implement retry/resume for file transfers; periodic heartbeat/reconnect logic; surface worker connectivity status in the web UI.
+
+Risk: Person-recognition training produces wrong identities or bias.
+Solution: Make training optional; require explicit user confirmation for labels; allow easy relabel/removal; show "unknown" when uncertain.
+
+\section{Project Members}
+
+Vincent Glendenning is a full-time software development contractor and computer science major with a mathematics minor at UAFS.
+
+Abraham Sharum - Abraham Sharum is a Computer Science major with a concentration in AI and Data Science and a Mathematics minor in the department of Computer Science and Engineering at the University of Arkansas - Fort Smith.
+
+Gustavo Fernandez - Gustavo Fernandez is a Computer Science major  and a minor in Mathematics in the department of Computer Science and Engineering at the University of Arkansas – Fort Smith.
+
+\clearpage
+\section{References}
+
+\renewcommand{\refname}{}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

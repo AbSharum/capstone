@@ -1,0 +1,131 @@
+\documentclass[10pt]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage{color}
+\usepackage{listings}
+\usepackage{verbatim}
+\usepackage{cite}
+
+\definecolor{myblue}{rgb}{0,0.1,0.7}
+\definecolor{mypurple}{rgb}{0.5,0.1,0.5}
+\definecolor{mygreen}{rgb}{0.1, 0.5, 0.2}
+
+\lstset{
+	breaklines=true,
+	columns=fullflexible,
+	tabsize=2,
+	keywordstyle=\bf\color{myblue},
+	stringstyle=\color{mypurple},
+	commentstyle=\color{mygreen},
+	basicstyle=\normalfont\ttfamily,
+	frame=single,
+}
+\makeatletter
+\def\verbatim@font{\normalfont\ttfamily
+	\let\do\do@noligs
+	\verbatim@nolig@list}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[LE,LO]{CSCE 40203 - Senior Capstone}
+\fancyhead[RO,RE]{Coding Standards}
+\fancyfoot{}
+\fancyfoot[CE,CO]{\thepage}
+
+\begin{document}
+	
+\begin{center}
+	\begin{Huge}
+	Private Eye --- Coding Standards
+	\end{Huge}
+	\vspace{6px}
+	
+	\begin{Large}
+	Vincent Glendenning
+	
+	Abraham Sharum
+	
+	Gustavo Fernandez
+	
+	\vspace{12px}
+	
+	\today
+	\end{Large}
+\end{center}
+
+\vspace{12px}
+
+\section{Syntax \& Formatting}
+
+\begin{itemize}
+	\item Indentation: 4 spaces in general, 2 spaces for YAML and JSON, no tabs
+	\item Naming Conventions:
+	\begin{itemize}
+		\item Variables \& Functions: \verb|snake_case|
+		\item Classes: \verb|PascalCase|
+		\item Constants: \verb|UPPER_SNAKE_CASE|
+	\end{itemize}
+	\item Line Length Limit: 100 characters
+	\item Brace Placement (if necessary): Same line (e.g. \verb|if (cond) {...|)
+\end{itemize}
+
+\section{General Practices}
+
+\begin{itemize}
+	\item API keys and environment secrets shall not be included in the repository. If they need to be, they shall be encrypted, with the encryption key stored outside of the repository
+	\item All database and server connections shall be closed when no longer required. Long-term connections, such as worker-to-main connections, shall be periodically reset
+	\item All user input shall be sanitized and auth-checked
+\end{itemize}
+
+\section{Python Practices}
+
+\begin{itemize}
+	\item 4 spaces shall be used for indentation
+	\item Classes and class methods shall be documented with the Google Style. Other docstrings are encouraged, not required, and shall follow the same style
+	\item Use Black Formatter in VSCode with the "format on save" option enabled
+	\item Errors and warnings shall be handled gracefully with logging. For example, \verb|FileNotFoundException| shall be caught and logged, with the program terminated only if necessary. Logging shall be verbose and leveled as one of \verb|INFO|, \verb|WARNING|, or \verb|ERROR|.
+	\item Strings shall use single quotes except when nested, e.g. \verb|f'Name: {gettatr(obj, "name")}'|
+\end{itemize}
+
+\section{YAML \& JSON}
+
+\begin{itemize}
+	\item 2 spaces shall be used for indentation
+	\item Brackets, when used, shall be placed on the same line
+	\item Chomp modifiers ($>$ and $|$) shall be used to line break long strings in YAML files
+	\item YAML will be used for configuration files and JSON will be used for automated storage (such as user config files)
+\end{itemize}
+
+\section{Testing}
+
+\begin{itemize}
+	\item Tests should cover at least 80\% of a given file or method
+	\item Unit tests are required for any software that doesn't directly interact with hardware (e.g. handling Pi camera input) and integration testing is required for all communication between software developed by the team
+\end{itemize}
+
+\section{Containerization}
+
+\begin{itemize}
+	\item Docker containers shall use official (and slimmed-down where possible) images
+	\item Processes inside containers shall be ran as sandboxed users and not root where possible
+\end{itemize}
+
+\section{Git Workflow}
+
+\begin{itemize}
+	\item One primary branch shall exist: \verb|main|
+	\item All new code shall be written in a branch named one of \verb|feature-<name>|, \verb|fix-<name>|, or \verb|update-<name>| where \verb|<name>| is a short, descriptive, hyphenated name
+	\item After the completion of a new branch, the branch shall be merged back into main
+\end{itemize}
+
+\end{document}

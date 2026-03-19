@@ -1,2 +1,5 @@
 .venv
 requirements.txt
+documents/**/*.log
+documents/**/*.aux
+documents/**/*.synctex.gz
