@@ -1,0 +1,19 @@
+# Model Reqs
+ultralytics             # YOLOv8 object detection
+vosk                    # Audio transcription
+opencv-python-headless  # Image preprocessing
+ 
+# Networking
+httpx       # More modern version of the requests library for networking
+websockets  # Basic websocket library
+ 
+# Pi reqs
+picamera2   # Pi camera library (Linux only)
+sounddevice # Audio recording
+ 
+# Utils, Formatting and Testing
+python-dotenv  # Loads environment variables
+pydantic       # Data validation and input sanitization
+black          # Code formatter
+pytest         # Testing framework
+pytest-cov     # Coverage reporting plugin for pytest

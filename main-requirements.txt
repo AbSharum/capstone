@@ -1,0 +1,18 @@
+# Webapp
+fastapi           # Web framework for building the API
+uvicorn[standard] # Asynchronous Server Gateway Interface that bridges communication between apache and python/FastAPI
+ 
+# DB
+sqlalchemy  # Object Relational Mapper for database interaction
+pymysql     # MariaDB driver for SQLAlchemy
+ 
+# Networking
+httpx       # More modern version of the requests library for networking
+websockets  # Basic websocket library
+ 
+# Utils, Formatting and Testing
+python-dotenv  # Loads environment variables
+pydantic       # Data validation and input sanitization
+black          # Code formatter
+pytest         # Testing framework
+pytest-cov     # Coverage reporting plugin for pytest
