@@ -1,0 +1,170 @@
+\documentclass[10pt]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+\usepackage{color}
+\usepackage{listings}
+\usepackage{verbatim}
+\usepackage{cite}
+
+\definecolor{myblue}{rgb}{0,0.1,0.7}
+\definecolor{mypurple}{rgb}{0.5,0.1,0.5}
+\definecolor{mygreen}{rgb}{0.1, 0.5, 0.2}
+
+\lstset{
+	breaklines=true,
+	columns=fullflexible,
+	tabsize=2,
+	keywordstyle=\bf\color{myblue},
+	stringstyle=\color{mypurple},
+	commentstyle=\color{mygreen},
+	basicstyle=\normalfont\ttfamily,
+	frame=single,
+}
+\makeatletter
+\def\verbatim@font{\normalfont\ttfamily
+	\let\do\do@noligs
+	\verbatim@nolig@list}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[LE,LO]{CSCE 40203 - Senior Capstone}
+\fancyhead[RO,RE]{Capstone Milestone: 1}
+\fancyfoot{}
+\fancyfoot[CE,CO]{\thepage}
+
+\begin{document}
+	
+	\begin{center}
+		\begin{Huge}
+			Private Eye --- Milestone: 1
+		\end{Huge}
+		\vspace{6px}
+		
+		\begin{Large}
+			Vincent Glendenning
+			
+			Abraham Sharum
+			
+			Gustavo Fernandez
+			
+			\vspace{12px}
+			
+			\today
+			
+		\end{Large}
+	\end{center}
+	
+	\section*{Completed Features}
+	
+	\begin{enumerate}
+		\item Setup GitHub, configure dependencies in personal work environments, and establish coding standards
+		\item Shift beginning sprint actions due to lack of hardware
+		\item Establish foundations for:
+		\begin{enumerate}
+			\item Web server for main unit
+			\item Frontend access for users
+			\item API endpoints for worker/main communication
+			\item The database
+		\end{enumerate}
+	\end{enumerate}
+	
+	
+	\section*{In Progress  Features}
+	
+\begin{enumerate}
+		\item Setup MariaDB database schema for clips and events \textbf{Vincent}
+		\item Setup and configure web server \textbf{Vincent}
+		\item Basic web frontend layout \textbf{Vincent} 
+		\item Implement basic API endpoints for receiving data \textbf{Vincent}
+\end{enumerate}
+
+	
+	
+	\section*{Not Started Features}
+	
+	
+	\begin{center}
+		\begin{tabular}{|c|p{10cm}|c|}
+			\hline
+			\textbf{Sprint} & \textbf{Task} & \textbf{Assignee} \\
+			2 & {Setup Pi worker OS and camera modules} & Ab \\
+			\hline
+			2 & {Verify camera feeds at 1080p on both workers} & Ab \\
+			\hline
+			2 & {Collect and label initial training dataset} & Ab \\
+			\hline
+			2 & {Train baseline YOLO model on custom dataset} & Ab \\
+			\hline
+			2 & {Setup unit OS and network hotspot} & Gustavo \\
+			\hline
+			2 & {Establish worker and main unit communication (ping/payload)} & Gustavo \\
+			\hline
+			2 & {Main unit network routing and device discovery} & Gustavo \\
+			\hline
+			\hline
+			3 & {Database API endpoints for clip storage and retrieval} & Vincent \\
+			\hline
+			3 & {Implement user alert notifications on frontend} & Vincent \\
+			\hline
+			3 & {Secure web frontend with authentication} & Vincent \\
+			\hline
+			3 & {Store received clips and metadata in database} & Vincent \\
+			\hline
+			3 & {Web frontend displays live feed and clip history} & Vincent \\
+			\hline
+			3 & {Deploy model to Pi workers and verify inference runs} & Ab \\
+			\hline
+			3 & {Implement object detection with pre-programmed actions} & Ab \\
+			\hline
+			3 & {Implement clip recording and transfer to main unit} & Ab \\
+			\hline
+			3 & {Worker stream stability testing} & Ab \\
+			\hline
+			3 & {Fine-tune model to identify specific users} & Ab \\
+			\hline
+			3 & {Main unit receives and processes payloads from workers} & Gustavo \\
+			\hline
+			3 & {Generate textual descriptions of clips and store in DB} & Gustavo \\
+			\hline
+			3 & {Main unit receives coherent feed from both workers} & Gustavo \\
+			\hline
+			3 & {AI agent integration for event based alerts} & Gustavo \\
+			\hline
+			\hline
+			4 & {Final frontend polish} & Vincent \\
+			\hline
+			4 & {Backend and database optimization} & Vincent \\
+			\hline
+			4 & {Deploy fine tuned model to workers and verify} & Ab \\
+			\hline
+			4 & {Performance optimization on workers} & Ab \\
+			\hline
+			4 & {Final model validation and accuracy testing} & Ab \\
+			\hline
+			4 & {Test detection to alert to frontend} & Everyone \\
+			\hline
+			4 & {Bug fixes from pipeline testing} & Everyone \\
+			\hline
+			4 & {Full system testing} & Everyone \\
+			\hline
+			4 & {Edge case handling} & Everyone \\
+			\hline
+			4 & {Final documentation} & Everyone \\
+			\hline
+			4 & {Code cleanup and final source submission} & Everyone \\
+			\hline
+			4 & {Prepare presentation} & Everyone \\
+			\hline
+		\end{tabular}
+	\end{center}
+\end{document}
