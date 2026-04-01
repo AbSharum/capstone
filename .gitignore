@@ -4,4 +4,5 @@ documents/**/*.log
 documents/**/*.aux
 documents/**/*.out
 documents/**/*.synctex.gz
+object detection/**/*.pt
 object detection/runs
