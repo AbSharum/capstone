@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy
+gunicorn
+pymysql
+python-dotenv
+pydantic
