@@ -1,6 +1,7 @@
 const Webcam = (() => {
     const videoEl = document.getElementById('webcam-feed');
     const errorEl = document.getElementById('feed-error');
+    const recEl   = document.getElementById('rec-indicator');
     const canvas  = document.createElement('canvas');
     let detecting = false;
 
@@ -38,8 +39,9 @@ const Webcam = (() => {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ image: captureFrame() }),
             });
-            const { detections } = await res.json();
+            const { detections, recording } = await res.json();
             Detections.update(detections);
+            recEl.classList.toggle('d-none', !recording);
         } catch (e) {
             console.error('[Detect]', e);
         } finally {

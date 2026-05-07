@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # Nginx
   nginx:
     image: nginx:latest
     ports:
@@ -12,17 +11,19 @@ services:
     depends_on:
       - web
 
-  # Flask API
   web:
     build: ./app
     environment:
       - DB_HOST=db
       - DB_USER=root
       - DB_PASSWORD=mysecretpassword
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - clips_data:/app/clips
     depends_on:
       - db
+      - ollama
 
-  # MariaDB
   db:
     image: mariadb:latest
     environment:
@@ -31,7 +32,11 @@ services:
     volumes:
       - mariadb_data:/var/lib/mysql
 
-  # Spacedrive
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama_data:/root/.ollama
+
   spacedrive:
     image: ghcr.io/spacedriveapp/spacedrive/server:latest
     ports:
@@ -40,7 +45,10 @@ services:
       - SD_AUTH=admin:password
     volumes:
       - spacedrive_data:/data
+      - clips_data:/clips
 
 volumes:
   mariadb_data:
   spacedrive_data:
+  clips_data:
+  ollama_data:

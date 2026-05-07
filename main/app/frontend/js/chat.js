@@ -31,13 +31,20 @@ const Chat = (() => {
         messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function send() {
+    async function send() {
         const text = input.value.trim();
         if (!text) return;
         appendMessage(text, 'user');
         input.value = '';
-        // Placeholder — AI backend integration coming in Sprint 3
-        setTimeout(() => appendMessage('AI assistant coming soon.', 'bot'), 500);
+        appendMessage('Analyzing activity history…', 'bot');
+        try {
+            const res = await fetch('/api/summarize', { method: 'POST' });
+            const { summary } = await res.json();
+            messagesEl.lastChild.textContent = summary;
+        } catch (e) {
+            messagesEl.lastChild.textContent = 'Could not reach assistant.';
+        }
+        messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
     function init() {

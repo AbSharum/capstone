@@ -6,3 +6,5 @@ python-dotenv
 pydantic
 opencv-python-headless
 ultralytics
+imageio
+requests
