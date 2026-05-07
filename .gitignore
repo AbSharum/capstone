@@ -2,3 +2,4 @@
 documents/**/*.log
 documents/**/*.aux
 documents/**/*.synctex.gz
+.DS_Store
