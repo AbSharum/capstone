@@ -1,5 +1,6 @@
 .venv
 documents/**/*.log
 documents/**/*.aux
+documents/**/*.out
 documents/**/*.synctex.gz
 .DS_Store

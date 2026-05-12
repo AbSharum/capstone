@@ -18,6 +18,11 @@
                 <span class="status-dot"></span>
                 <span class="status-text">LIVE</span>
             </div>
+            <div id="rec-indicator" class="rec-indicator d-none">
+                <span class="rec-dot"></span>
+                <span class="rec-text">REC</span>
+            </div>
+            <div id="detection-list" class="detection-panel"></div>
         </div>
 
         <div id="feed-error" class="feed-error d-none">
@@ -25,6 +30,31 @@
             <p>Camera unavailable</p>
         </div>
     </main>
+
+    <button id="clips-fab" class="clips-fab" aria-label="View clips">
+        <i class="bi bi-camera-video-fill"></i>
+        <span id="clips-badge" class="clips-badge d-none">0</span>
+    </button>
+
+    <div id="clips-panel" class="clips-panel" aria-hidden="true">
+        <div class="clips-header">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-camera-video"></i>
+                <span>Recorded Clips</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button id="clips-clear" class="clips-clear-btn" aria-label="Clear all clips">
+                    <i class="bi bi-trash3"></i>
+                </button>
+                <button id="clips-close" class="chat-close-btn" aria-label="Close clips">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div id="clips-list" class="clips-list">
+            <p class="clips-empty">No clips recorded yet.</p>
+        </div>
+    </div>
 
     <button id="chat-fab" class="chat-fab" aria-label="Open chat">
         <i class="bi bi-chat-dots-fill"></i>
@@ -42,7 +72,7 @@
         </div>
         <div id="chat-messages" class="chatbox-messages"></div>
         <div class="chatbox-input-row">
-            <input id="chat-input" type="text" class="chat-input" placeholder="Ask about your footage…" autocomplete="off">
+            <input id="chat-input" type="text" class="chat-input" placeholder="Ask about activity history…" autocomplete="off">
             <button id="chat-send" class="chat-send-btn" aria-label="Send">
                 <i class="bi bi-send-fill"></i>
             </button>
@@ -51,6 +81,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/webcam.js"></script>
+    <script src="js/detections.js"></script>
+    <script src="js/clips.js"></script>
     <script src="js/chat.js"></script>
     <script src="js/main.js"></script>
 </body>
