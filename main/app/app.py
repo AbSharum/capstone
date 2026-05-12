@@ -27,7 +27,8 @@ FRAME_RATE = 2
 BUFFER_SIZE = FRAME_RATE * CLIP_DURATION_S  # 20-frame pre-trigger rolling buffer
 
 OLLAMA_HOST = os.getenv('OLLAMA_HOST', 'http://ollama:11434')
-OLLAMA_MODEL = 'moondream'
+VISION_MODEL = 'moondream'
+TEXT_MODEL = 'llama3.2:3b'
 
 model = YOLO(os.path.join(os.path.dirname(__file__), 'best.pt'))
 
@@ -64,7 +65,7 @@ def _describe_clip(frames: list) -> str:
     for i in indices:
         try:
             resp = requests.post(f'{OLLAMA_HOST}/api/generate', json={
-                'model': OLLAMA_MODEL,
+                'model': VISION_MODEL,
                 'prompt': 'Describe what you see in this security camera frame in one concise sentence.',
                 'images': [_frame_to_b64(frames[i])],
                 'stream': False,
@@ -153,6 +154,7 @@ def serve_clip(filename):
 
 @app.route('/summarize', methods=['POST'])
 def summarize():
+    question = (request.json or {}).get('question', 'Summarize the activity.')
     clips = _load_index()
     if not clips:
         return jsonify({'summary': 'No clips have been recorded yet.'})
@@ -163,11 +165,11 @@ def summarize():
     )
     prompt = (
         f"Here are security camera event logs:\n\n{context}\n\n"
-        "Provide a brief summary of the activity patterns observed."
+        f"Question: {question}"
     )
     try:
         resp = requests.post(f'{OLLAMA_HOST}/api/generate', json={
-            'model': OLLAMA_MODEL,
+            'model': TEXT_MODEL,
             'prompt': prompt,
             'stream': False,
         }, timeout=120)

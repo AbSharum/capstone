@@ -38,7 +38,11 @@ const Chat = (() => {
         input.value = '';
         appendMessage('Analyzing activity history…', 'bot');
         try {
-            const res = await fetch('/api/summarize', { method: 'POST' });
+            const res = await fetch('/api/summarize', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: text }),
+            });
             const { summary } = await res.json();
             messagesEl.lastChild.textContent = summary;
         } catch (e) {
